@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#72cbe5">
+  <meta name="description" content="Sua cartela digital do Bingo da Virada. Gere, marque e comemore o bingo!">
+  <title>Bingo da Virada</title>
+  <link rel="icon" type="image/webp" href="./assets/logo.webp">
+  <link rel="stylesheet" href="./css/style.css">
+  <script defer src="./js/game.js"></script>
+  <script defer src="./js/app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <h1 class="sr-only">Bingo da Virada</h1>
+    <header class="game-header">
+      <img class="brand-logo" src="./assets/logo.webp" alt="Bingo da Virada" width="1536" height="1024">
+      <div class="controls">
+        <button class="btn btn-green new-card" id="new-card" type="button">NOVA CARTELA</button>
+        <form id="draw-form" novalidate>
+          <label for="draw-number">Digite o número do sorteio e clique em INICIAR:</label>
+          <div class="draw-row">
+            <input id="draw-number" name="drawNumber" type="text" inputmode="numeric" maxlength="6"
+              pattern="[0-9]{6}" autocomplete="off" spellcheck="false" placeholder="000000"
+              aria-describedby="draw-help" disabled>
+            <button class="btn btn-green start-button" id="start" type="submit" disabled>INICIAR</button>
+          </div>
+          <p id="draw-help" class="draw-help" role="status">Clique em Nova cartela para começar.</p>
+        </form>
+      </div>
+    </header>
+
+    <section class="game-section" aria-labelledby="card-title">
+      <div class="card-heading">
+        <h2 id="card-title">Sua Cartela de números da Sorte</h2>
+        <p class="progress" id="progress" aria-live="polite">0 de 24 marcados</p>
+      </div>
+      <div class="board" id="board" role="group" aria-label="Cartela de bingo"></div>
+      <button class="btn btn-red bingo-button" id="bingo" type="button" disabled aria-describedby="bingo-help">GRITAR BINGO</button>
+      <p class="bingo-help" id="bingo-help" aria-live="polite">Marque todos os 24 números para liberar o bingo.</p>
+      <p class="storage-warning" id="storage-warning" role="alert" hidden>Não foi possível salvar a partida neste navegador. Evite fechar ou atualizar esta página.</p>
+    </section>
+    <noscript>Ative o JavaScript do navegador para jogar.</noscript>
+  </main>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+    <div class="dialog-inner">
+      <h2 id="confirm-title">Nova cartela?</h2>
+      <p id="confirm-text"></p>
+      <div class="dialog-actions">
+        <button class="btn btn-neutral" type="button" id="cancel-new">Cancelar</button>
+        <button class="btn btn-green" type="button" id="confirm-new">Gerar nova cartela</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="win-dialog" class="win-dialog" aria-labelledby="win-title" aria-describedby="win-text">
+    <div class="dialog-inner win-inner">
+      <img src="./assets/logo.webp" class="win-logo" alt="" width="1536" height="1024">
+      <h2 id="win-title">BINGO!</h2>
+      <p id="win-text">Parabéns! Você completou sua cartela!</p>
+      <p id="win-draw" class="win-draw"></p>
+      <div id="music-player" class="music-player"></div>
+      <p class="music-note">O trecho está configurado para os primeiros 10 segundos. Se o som não começar, toque no player. A internet e a permissão do YouTube são necessárias.</p>
+      <a class="video-link" href="https://www.youtube.com/watch?v=C4I7W2pXzHE" target="_blank" rel="noopener noreferrer">Abrir vídeo completo no YouTube</a>
+      <button class="btn btn-green close-win" id="close-win" type="button">VOLTAR À CARTELA</button>
+    </div>
+  </dialog>
+</body>
+</html>
